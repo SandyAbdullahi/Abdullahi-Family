@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Abdullahi Family — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1E90FF;          /* dodger blue */
+  --blue-deep:#0B3D6E;     /* navy for headings */
+  --blue-tint:#EAF4FF;     /* pale blue wash */
+  --red:#D7263D;           /* family red */
+  --red-soft:#FBE9EC;
+  --white:#FFFFFF;
+  --ink:#152A3F;
+  --muted:#54677B;
+  --line:#D9E6F4;
+  --gold:#F4A300;          /* deadlines */
+  --green:#1B9E77;         /* holidays */
+  --radius:16px;
+  --shadow:0 6px 24px rgba(11,61,110,.10);
+  --display:"Bricolage Grotesque", Georgia, serif;
+  --body:"Public Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);font-size:17px;line-height:1.6}
+img{max-width:100%}
+a{color:var(--blue);}
+h1,h2,h3{font-family:var(--display);color:var(--blue-deep);line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.section{padding:56px 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:.95rem;border:none;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+.btn:focus-visible, a:focus-visible, button:focus-visible, .card-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#0F7BE8;transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#BC1F34;transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-ghost{background:transparent;color:var(--blue-deep);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ============ Signature band: blue/red/white pennant strip ============ */
+.band{height:4px;background:var(--blue)}
+
+/* ============ Header ============ */
+.site-header{background:linear-gradient(180deg,var(--white) 0%, var(--blue-tint) 100%);text-align:center;padding:48px 20px 40px;border-bottom:1px solid var(--line)}
+.logo-mark{width:96px;height:96px;margin:0 auto 16px;display:grid;place-items:center;border-radius:28px;background:var(--blue);box-shadow:var(--shadow);position:relative}
+.logo-mark::after{content:"";position:absolute;inset:6px;border-radius:22px;border:2px dashed rgba(255,255,255,.55)}
+.logo-mark span{font-family:var(--display);font-weight:800;font-size:2.6rem;color:#fff}
+.family-name{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+.family-name em{font-style:normal;color:var(--red)}
+.motto{margin-top:10px;font-size:1.1rem;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ============ Quick access grid ============ */
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card-link{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:#fff;box-shadow:var(--shadow);transition:transform .18s ease, box-shadow .18s ease}
+.card-link:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,61,110,.22)}
+.card-link .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .4s ease}
+.card-link:hover .bg{transform:scale(1.04)}
+.card-link .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,61,110,.15) 0%, rgba(11,61,110,.82) 100%)}
+.card-link .content{position:relative;padding:24px}
+.card-link h3{color:#fff;font-size:1.5rem;margin-bottom:6px}
+.card-link p{font-size:.97rem;color:#EAF4FF;max-width:46ch}
+.card-link .tag{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.92);color:var(--blue-deep);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.bg-announce{background:
+  radial-gradient(circle at 20% 20%, rgba(255,255,255,.25) 0 6px, transparent 7px),
+  radial-gradient(circle at 70% 60%, rgba(255,255,255,.18) 0 8px, transparent 9px),
+  linear-gradient(135deg,#1E90FF 0%, #0B3D6E 100%)}
+.bg-info{background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.10) 0 2px, transparent 2px 26px),
+  linear-gradient(135deg,#0B3D6E 0%, #1E90FF 90%)}
+.bg-support{background:
+  radial-gradient(circle at 80% 15%, rgba(255,255,255,.22) 0 40px, transparent 41px),
+  linear-gradient(135deg,#D7263D 0%, #7C1024 100%)}
+.bg-contact{background:
+  repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 12px, transparent 12px 24px),
+  linear-gradient(135deg,#1E90FF 0%, #D7263D 140%)}
+</style>
+</head>
+<body>
+<style>
+/* ============ Calendar ============ */
+.calendar-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:var(--blue-deep);color:#fff;flex-wrap:wrap}
+.cal-toolbar h3{color:#fff;font-size:1.35rem}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{background:rgba(255,255,255,.14);border:none;color:#fff;font-size:1rem;font-weight:700;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:var(--body)}
+.cal-nav button:hover{background:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-dow{padding:10px 6px;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--blue-tint);border-bottom:1px solid var(--line)}
+.cal-cell{min-height:96px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;position:relative;background:#fff}
+.cal-cell:nth-child(7n){border-right:none}
+.cal-cell.out{background:#F7FAFE;color:#A9BBCF}
+.cal-cell .daynum{font-size:.85rem;font-weight:600;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%}
+.cal-cell.today .daynum{background:var(--blue);color:#fff}
+.cal-event{display:block;width:100%;text-align:left;border:none;cursor:pointer;font-family:var(--body);font-size:.72rem;font-weight:600;color:#fff;border-radius:6px;padding:3px 6px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-family{background:var(--blue)}
+.t-meeting{background:var(--blue-deep)}
+.t-holiday{background:var(--green)}
+.t-deadline{background:var(--gold);color:#3A2A00}
+.cal-legend{display:flex;gap:18px;flex-wrap:wrap;padding:14px 20px;background:var(--blue-tint);border-top:1px solid var(--line);font-size:.85rem}
+.cal-legend span{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,29,47,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius);max-width:440px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.modal .type-chip{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.modal h3{font-size:1.4rem;margin-bottom:8px}
+.modal .meta{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--blue-tint);border:none;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;color:var(--blue-deep);font-weight:700}
+
+/* ============ Event / announcement cards ============ */
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ev-card,.an-card,.dl-card,.sp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.ev-card .date-pill{align-self:flex-start;background:var(--red-soft);color:var(--red);font-weight:700;font-size:.8rem;border-radius:999px;padding:5px 12px}
+.ev-card h3,.an-card h3{font-size:1.12rem}
+.ev-card .loc{font-size:.88rem;color:var(--muted)}
+.ev-card p,.an-card p,.sp-card p{font-size:.93rem;color:var(--muted);flex:1}
+.ev-card .btn,.an-card .btn{align-self:flex-start;margin-top:6px;padding:8px 18px;font-size:.88rem}
+.an-card .an-date{font-size:.82rem;color:var(--muted);font-weight:600}
+
+/* ============ Support ============ */
+.support-strip{background:linear-gradient(135deg,var(--blue-deep), #143A5C);border-radius:var(--radius)}
+.support-inner{padding:40px 32px}
+.support-inner .eyebrow{color:#FFD166}
+.support-inner h2{color:#fff}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.sp-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.sp-card h3{color:#fff;font-size:1.05rem}
+.sp-card p{color:#C9DDF2}
+.sp-card a{color:#8EC9FF;font-weight:600;font-size:.9rem;text-decoration:none}
+.sp-card a:hover{text-decoration:underline}
+.sp-icon{width:42px;height:42px;border-radius:12px;background:var(--red);display:grid;place-items:center;font-size:1.2rem}
+
+/* ============ Leadership ============ */
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.lead-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center;box-shadow:var(--shadow)}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;color:#fff;border:4px solid var(--blue-tint)}
+.av-blue{background:var(--blue)} .av-red{background:var(--red)} .av-navy{background:var(--blue-deep)}
+.lead-card h3{font-size:1.15rem}
+.lead-card .role{color:var(--red);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 14px}
+
+/* ============ Downloads ============ */
+.dl-card{flex-direction:row;align-items:center;gap:16px}
+.dl-icon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--blue-tint);display:grid;place-items:center;font-size:1.3rem}
+.dl-card h3{font-size:1rem}
+.dl-card small{color:var(--muted)}
+.dl-card .btn{margin-left:auto;padding:8px 16px;font-size:.85rem}
+
+/* ============ Forms ============ */
+.form-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.form-card-btn{text-align:left;border:2px solid var(--line);background:#fff;border-radius:var(--radius);padding:26px;cursor:pointer;font-family:var(--body);box-shadow:var(--shadow);transition:border-color .15s ease, transform .15s ease}
+.form-card-btn:hover{border-color:var(--blue);transform:translateY(-2px)}
+.form-card-btn[aria-expanded="true"]{border-color:var(--red)}
+.form-card-btn h3{font-size:1.2rem;margin-bottom:6px}
+.form-card-btn p{color:var(--muted);font-size:.93rem}
+.form-card-btn .open-hint{display:inline-block;margin-top:12px;color:var(--blue);font-weight:700;font-size:.9rem}
+.form-panel{display:none;background:var(--blue-tint);border:1px solid var(--line);border-radius:var(--radius);padding:32px;margin-bottom:20px}
+.form-panel.open{display:block}
+.form-panel h3{font-size:1.4rem;margin-bottom:4px}
+.form-panel .sub{color:var(--muted);margin-bottom:22px}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field.full{grid-column:1 / -1}
+.f-field label{font-weight:600;font-size:.92rem;color:var(--blue-deep)}
+.f-field input,.f-field select,.f-field textarea{font-family:var(--body);font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,144,255,.18)}
+.check-row{display:flex;gap:18px;flex-wrap:wrap}
+.check-row label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem;color:var(--ink)}
+.form-success{display:none;background:#E7F6EE;border:1px solid #9ED9B8;color:#11603A;font-weight:600;border-radius:10px;padding:14px 18px;margin-top:18px}
+
+/* ============ Footer ============ */
+footer{background:var(--blue-deep);color:#C9DDF2;margin-top:60px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:52px 0 36px}
+.foot-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.foot-logo .mini{width:44px;height:44px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;font-size:1.3rem}
+footer h4{color:#fff;font-family:var(--display);margin-bottom:12px;font-size:1.02rem}
+footer ul{list-style:none}
+footer li{margin-bottom:8px;font-size:.93rem}
+footer a{color:#C9DDF2;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.socials{display:flex;gap:10px;margin-top:10px}
+.socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1rem}
+.socials a:hover{background:var(--red);text-decoration:none}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem}
+
+/* ============ Responsive & a11y ============ */
+@media (max-width:860px){
+  .nav-grid,.form-cards{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cal-cell{min-height:70px}
+  .cal-event{font-size:.62rem;padding:2px 4px}
+  .section{padding:40px 0}
+}
+@media (max-width:560px){
+  .foot-grid{grid-template-columns:1fr}
+  .cal-event{display:none}
+  .cal-cell .ev-dots{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap}
+}
+@media (min-width:561px){ .ev-dots{display:none} }
+.ev-dots i{width:8px;height:8px;border-radius:50%;display:block}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="logo-mark" aria-hidden="true"><span>A</span></div>
+  <h1 class="family-name">The <em>Abdullahi</em> Family</h1>
+  <p class="motto">Rooted in Integrity, United in Purpose, Building Prosperity for Generations</p>
+</header>
+<div class="band" aria-hidden="true"></div>
+
+<!-- ================= QUICK ACCESS GRID ================= -->
+<section class="section" aria-label="Quick access">
+  <div class="wrap">
+    <div class="nav-grid">
+      <a class="card-link" href="#announcements">
+        <div class="bg bg-announce"></div><div class="overlay"></div>
+        <span class="tag">News</span>
+        <div class="content">
+          <h3>Announcements</h3>
+          <p>Family notices, updates and news from the committee — all in one place.</p>
+        </div>
+      </a>
+      <a class="card-link" href="#information">
+        <div class="bg bg-info"></div><div class="overlay"></div>
+        <span class="tag">Archive</span>
+        <div class="content">
+          <h3>Information</h3>
+          <p>Family history, directory, constitution, policies, minutes and key documents.</p>
+        </div>
+      </a>
+      <a class="card-link" href="#support">
+        <div class="bg bg-support"></div><div class="overlay"></div>
+        <span class="tag">We help</span>
+        <div class="content">
+          <h3>Support Programs</h3>
+          <p>Education support, welfare, emergency assistance, scholarships and initiatives.</p>
+        </div>
+      </a>
+      <a class="card-link" href="#contact">
+        <div class="bg bg-contact"></div><div class="overlay"></div>
+        <span class="tag">Reach us</span>
+        <div class="content">
+          <h3>Contact</h3>
+          <p>Leadership and committee contacts, office information and inquiry forms.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section class="section" id="calendar" style="background:var(--blue-tint)">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Stay in step</span>
+        <h2>Family Events Calendar</h2>
+      </div>
+    </div>
+    <div class="calendar-card">
+      <div class="cal-toolbar">
+        <h3 id="calTitle">Month</h3>
+        <div class="cal-nav">
+          <button id="prevM" aria-label="Previous month">‹ Prev</button>
+          <button id="todayM">Today</button>
+          <button id="nextM" aria-label="Next month">Next ›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calDow"></div>
+      <div class="cal-grid" id="calBody"></div>
+      <div class="cal-legend">
+        <span><i class="dot" style="background:var(--blue)"></i> Family events</span>
+        <span><i class="dot" style="background:var(--blue-deep)"></i> Meetings</span>
+        <span><i class="dot" style="background:var(--green)"></i> Public holidays</span>
+        <span><i class="dot" style="background:var(--gold)"></i> Important deadlines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UPCOMING EVENTS ================= -->
+<section class="section" id="announcements" aria-label="Upcoming events">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Next on the calendar</span><h2>Upcoming Events</h2></div>
+    </div>
+    <div class="cards-5" id="upcomingList"></div>
+  </div>
+</section>
+
+<!-- ================= LATEST ANNOUNCEMENTS ================= -->
+<section class="section" style="background:var(--blue-tint)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">From the committee</span><h2>Latest Announcements</h2></div>
+      <a href="#announcements" class="btn btn-ghost">View all announcements</a>
+    </div>
+    <div class="cards-3">
+      <article class="an-card">
+        <span class="an-date">8 June 2026</span>
+        <h3>2026 Scholarship Window Now Open</h3>
+        <p>Applications for the Abdullahi Educational Scholarship are open for secondary and university students. Submit before 30 June.</p>
+        <a class="btn btn-blue" href="#downloads">Read more</a>
+      </article>
+      <article class="an-card">
+        <span class="an-date">1 June 2026</span>
+        <h3>Annual Reunion Venue Confirmed</h3>
+        <p>This year's reunion will be hosted in Nairobi at the Eastleigh Community Grounds. Travel coordination details to follow.</p>
+        <a class="btn btn-blue" href="#calendar">Read more</a>
+      </article>
+      <article class="an-card">
+        <span class="an-date">24 May 2026</span>
+        <h3>Updated Family Directory Released</h3>
+        <p>The 2026 family directory has been updated. Please confirm your household details using the member information form below.</p>
+        <a class="btn btn-blue" href="#forms">Read more</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section class="section" id="support">
+  <div class="wrap">
+    <div class="support-strip">
+      <div class="support-inner">
+        <span class="eyebrow">We rise by lifting each other</span>
+        <h2>Support Opportunities</h2>
+        <div class="sp-grid">
+          <div class="sp-card">
+            <div class="sp-icon">🎓</div>
+            <h3>Educational Scholarship Program</h3>
+            <p>School fees support and book allowances for students across the family.</p>
+            <a href="#forms">Go to Support Programs →</a>
+          </div>
+          <div class="sp-card">
+            <div class="sp-icon">🤝</div>
+            <h3>Emergency Assistance Fund</h3>
+            <p>Rapid help for households facing medical, funeral or unforeseen hardship.</p>
+            <a href="#forms">Go to Support Programs →</a>
+          </div>
+          <div class="sp-card">
+            <div class="sp-icon">🌱</div>
+            <h3>Youth Mentorship Program</h3>
+            <p>Pairing young members with established professionals in the family.</p>
+            <a href="#forms">Go to Support Programs →</a>
+          </div>
+          <div class="sp-card">
+            <div class="sp-icon">🏠</div>
+            <h3>Elderly Support Initiative</h3>
+            <p>Monthly visits, upkeep and care coordination for our senior members.</p>
+            <a href="#forms">Go to Support Programs →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEADERSHIP ================= -->
+<section class="section" id="contact" style="background:var(--blue-tint)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Who to talk to</span><h2>Leadership &amp; Contacts</h2></div>
+      <a href="#footer" class="btn btn-ghost">All committee contacts</a>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-card">
+        <div class="avatar av-blue" aria-hidden="true">HA</div>
+        <h3>Hassan Abdullahi</h3>
+        <p class="role">Chairperson</p>
+        <a class="btn btn-blue" href="mailto:chair@abdullahifamily.org">Contact</a>
+      </div>
+      <div class="lead-card">
+        <div class="avatar av-red" aria-hidden="true">FA</div>
+        <h3>Fatuma Abdullahi</h3>
+        <p class="role">Secretary</p>
+        <a class="btn btn-blue" href="mailto:secretary@abdullahifamily.org">Contact</a>
+      </div>
+      <div class="lead-card">
+        <div class="avatar av-navy" aria-hidden="true">MA</div>
+        <h3>Mohamed Abdullahi</h3>
+        <p class="role">Treasurer</p>
+        <a class="btn btn-blue" href="mailto:treasurer@abdullahifamily.org">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOADS ================= -->
+<section class="section" id="downloads">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">One click away</span><h2>Quick Downloads</h2></div>
+    </div>
+    <div class="cards-3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="dl-card"><div class="dl-icon">📜</div><div><h3>Family Constitution</h3><small>PDF · updated 2025</small></div><a class="btn btn-red" href="#" onclick="alert('Document download will be linked here.');return false;">Download</a></div>
+      <div class="dl-card"><div class="dl-icon">📝</div><div><h3>Membership Form</h3><small>PDF · fillable</small></div><a class="btn btn-red" href="#" onclick="alert('Document download will be linked here.');return false;">Download</a></div>
+      <div class="dl-card"><div class="dl-icon">📒</div><div><h3>Meeting Minutes</h3><small>Latest quarterly minutes</small></div><a class="btn btn-red" href="#" onclick="alert('Document download will be linked here.');return false;">Download</a></div>
+      <div class="dl-card"><div class="dl-icon">🎓</div><div><h3>Scholarship Application</h3><small>PDF · 2026 intake</small></div><a class="btn btn-red" href="#" onclick="alert('Document download will be linked here.');return false;">Download</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMS ================= -->
+<section class="section" id="forms" style="background:var(--blue-tint)">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Tell us about you</span><h2>Family Forms</h2></div>
+    </div>
+    <div class="form-cards">
+      <button class="form-card-btn" aria-expanded="false" aria-controls="formMember" onclick="toggleForm('formMember', this)">
+        <h3>📋 Family Member Information Form</h3>
+        <p>Add or update your household record in the family directory.</p>
+        <span class="open-hint">Open form ↓</span>
+      </button>
+      <button class="form-card-btn" aria-expanded="false" aria-controls="formSupport" onclick="toggleForm('formSupport', this)">
+        <h3>🤲 Support Program Application</h3>
+        <p>Request education, medical, emergency or welfare support.</p>
+        <span class="open-hint">Open form ↓</span>
+      </button>
+    </div>
+
+    <div class="form-panel" id="formMember" role="region" aria-label="Family member information form">
+      <h3>Family Member Information Form</h3>
+      <p class="sub">Used to collect and update family member records. Your details stay within the family office.</p>
+      <div class="f-grid">
+        <div class="f-field"><label for="m-name">Full name</label><input id="m-name" type="text" placeholder="e.g. Amina Abdullahi"></div>
+        <div class="f-field"><label for="m-dob">Date of birth</label><input id="m-dob" type="date"></div>
+        <div class="f-field"><label for="m-gender">Gender</label>
+          <select id="m-gender"><option value="">Select…</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+        <div class="f-field"><label for="m-house">Household</label><input id="m-house" type="text" placeholder="e.g. Hassan Abdullahi household"></div>
+        <div class="f-field"><label for="m-phone">Phone number</label><input id="m-phone" type="tel" placeholder="+254 7XX XXX XXX"></div>
+        <div class="f-field"><label for="m-email">Email address</label><input id="m-email" type="email" placeholder="name@example.com"></div>
+        <div class="f-field"><label for="m-occ">Occupation</label><input id="m-occ" type="text" placeholder="e.g. Teacher"></div>
+        <div class="f-field"><label for="m-edu">Education level</label>
+          <select id="m-edu"><option value="">Select…</option><option>Primary</option><option>Secondary</option><option>College / Diploma</option><option>University</option><option>Postgraduate</option><option>Other</option></select></div>
+        <div class="f-field full"><label for="m-addr">Address</label><input id="m-addr" type="text" placeholder="Estate, town, county"></div>
+        <div class="f-field full"><label for="m-em">Emergency contact (name &amp; phone)</label><input id="m-em" type="text" placeholder="e.g. Halima Abdullahi — +254 7XX XXX XXX"></div>
+      </div>
+      <button class="btn btn-blue" style="margin-top:20px" onclick="fakeSubmit('formMember')">Submit my details</button>
+      <div class="form-success">Thank you — your details have been recorded. The secretary will confirm any updates.</div>
+    </div>
+
+    <div class="form-panel" id="formSupport" role="region" aria-label="Support program application form">
+      <h3>Support Program Application Form</h3>
+      <p class="sub">Request assistance from the family support programs. Applications are reviewed confidentially by the welfare committee.</p>
+      <div class="f-grid">
+        <div class="f-field"><label for="s-name">Applicant name</label><input id="s-name" type="text" placeholder="Your full name"></div>
+        <div class="f-field"><label for="s-contact">Contact information</label><input id="s-contact" type="text" placeholder="Phone or email"></div>
+        <div class="f-field full">
+          <label>Type of support requested</label>
+          <div class="check-row">
+            <label><input type="checkbox"> Education support</label>
+            <label><input type="checkbox"> Medical support</label>
+            <label><input type="checkbox"> Emergency support</label>
+            <label><input type="checkbox"> Welfare support</label>
+          </div>
+        </div>
+        <div class="f-field full"><label for="s-desc">Description of request</label><textarea id="s-desc" rows="4" placeholder="Briefly describe the situation and the help needed"></textarea></div>
+        <div class="f-field full"><label for="s-docs">Supporting documents</label><input id="s-docs" type="file" multiple></div>
+      </div>
+      <button class="btn btn-red" style="margin-top:20px" onclick="fakeSubmit('formSupport')">Submit application</button>
+      <div class="form-success">Application received. The welfare committee will reach out within 7 days.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<div class="band" aria-hidden="true"></div>
+<footer id="footer" style="margin-top:0">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><div class="mini">A</div><strong style="color:#fff;font-family:var(--display);font-size:1.15rem">The Abdullahi Family</strong></div>
+        <p style="font-size:.92rem;max-width:34ch">A family portal for staying connected, informed and supported — wherever in the world we are.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="WhatsApp">✆</a>
+          <a href="#" aria-label="Instagram">◎</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#announcements">Announcements</a></li>
+          <li><a href="#information">Information</a></li>
+          <li><a href="#support">Support Programs</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#forms">Forms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Family Office, Nairobi, Kenya</li>
+          <li><a href="mailto:office@abdullahifamily.org">office@abdullahifamily.org</a></li>
+          <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy notice</a></li>
+          <li><a href="#">Constitution</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Abdullahi Family. All rights reserved.</span>
+      <span>Member information is private to the family.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= EVENT MODAL ================= -->
+<div class="modal-backdrop" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <span class="type-chip" id="mdChip"></span>
+    <h3 id="mdTitle"></h3>
+    <p class="meta" id="mdMeta"></p>
+    <p id="mdDesc"></p>
+  </div>
+</div>
+
+<script>
+/* ---------------- Event data ---------------- */
+const EVENTS = [
+  {date:'2026-06-01', type:'holiday',  title:'Madaraka Day',                   loc:'Kenya — public holiday', desc:'National public holiday marking Kenya\u2019s attainment of internal self-rule.'},
+  {date:'2026-06-14', type:'meeting',  title:'Family Committee Meeting',       loc:'Family Office, Nairobi', desc:'Quarterly committee meeting. Agenda: reunion logistics, welfare fund report and scholarship shortlisting.'},
+  {date:'2026-06-20', type:'family',   title:'Community Service Day',          loc:'Eastleigh, Nairobi',     desc:'Family volunteering day — neighbourhood clean-up and food drive. All households welcome.'},
+  {date:'2026-06-30', type:'deadline', title:'Scholarship Application Deadline', loc:'Online / Family Office', desc:'Final day to submit 2026 Educational Scholarship applications with supporting documents.'},
+  {date:'2026-07-05', type:'meeting',  title:'Reunion Planning Meeting',       loc:'Video call',             desc:'Open planning call for the Annual Family Reunion. Volunteers needed for transport and catering.'},
+  {date:'2026-08-08', type:'family',   title:'Annual Family Reunion',          loc:'Eastleigh Community Grounds, Nairobi', desc:'Our biggest day of the year — food, games, elders\u2019 forum and the family awards.'},
+  {date:'2026-05-27', type:'family',   title:'Eid al-Adha Celebrations',       loc:'Family homes & mosque',  desc:'Eid Mubarak! Shared prayers and family visits across households.'},
+  {date:'2026-10-20', type:'holiday',  title:'Mashujaa Day',                   loc:'Kenya — public holiday', desc:'National public holiday honouring Kenya\u2019s heroes.'},
+  {date:'2026-09-12', type:'deadline', title:'Welfare Fund Contribution Due',  loc:'M-Pesa / Family Office', desc:'Quarterly welfare fund contributions due from all registered households.'},
+  {date:'2026-12-12', type:'holiday',  title:'Jamhuri Day',                    loc:'Kenya — public holiday', desc:'National public holiday celebrating Kenya\u2019s independence.'},
+  {date:'2026-12-19', type:'family',   title:'End-of-Year Family Dinner',      loc:'Nairobi (venue TBC)',    desc:'Closing the year together with dinner, reflections and plans for the year ahead.'}
+];
+const TYPE_LABEL = {family:'Family event', meeting:'Meeting', holiday:'Public holiday', deadline:'Deadline'};
+const TYPE_CLASS = {family:'t-family', meeting:'t-meeting', holiday:'t-holiday', deadline:'t-deadline'};
+const TYPE_COLOR = {family:'var(--blue)', meeting:'var(--blue-deep)', holiday:'var(--green)', deadline:'var(--gold)'};
+
+/* ---------------- Calendar ---------------- */
+const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let view = new Date(); view.setDate(1);
+
+document.getElementById('calDow').innerHTML = dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function renderCal(){
+  const y = view.getFullYear(), m = view.getMonth();
+  document.getElementById('calTitle').textContent = months[m]+' '+y;
+  const first = new Date(y,m,1).getDay();
+  const daysIn = new Date(y,m+1,0).getDate();
+  const prevDays = new Date(y,m,0).getDate();
+  const todayStr = ymd(new Date());
+  let cells = '';
+  const total = Math.ceil((first+daysIn)/7)*7;
+  for(let i=0;i<total;i++){
+    const dayNum = i - first + 1;
+    let cellDate, out=false, label;
+    if(dayNum < 1){ label = prevDays + dayNum; out = true; cellDate = new Date(y, m-1, label); }
+    else if(dayNum > daysIn){ label = dayNum - daysIn; out = true; cellDate = new Date(y, m+1, label); }
+    else { label = dayNum; cellDate = new Date(y, m, dayNum); }
+    const ds = ymd(cellDate);
+    const evs = EVENTS.filter(e=>e.date===ds);
+    const isToday = ds===todayStr && !out;
+    cells += `<div class="cal-cell ${out?'out':''} ${isToday?'today':''}">
+      <span class="daynum">${label}</span>
+      ${evs.map(e=>`<button class="cal-event ${TYPE_CLASS[e.type]}" onclick="openModal('${e.date}','${e.title.replace(/'/g,"\\'")}')">${e.title}</button>`).join('')}
+      <span class="ev-dots">${evs.map(e=>`<i style="background:${TYPE_COLOR[e.type]}" onclick="openModal('${e.date}','${e.title.replace(/'/g,"\\'")}')"></i>`).join('')}</span>
+    </div>`;
+  }
+  document.getElementById('calBody').innerHTML = cells;
+}
+document.getElementById('prevM').onclick = ()=>{ view.setMonth(view.getMonth()-1); renderCal(); };
+document.getElementById('nextM').onclick = ()=>{ view.setMonth(view.getMonth()+1); renderCal(); };
+document.getElementById('todayM').onclick = ()=>{ view = new Date(); view.setDate(1); renderCal(); };
+renderCal();
+
+/* ---------------- Modal ---------------- */
+function openModal(date, title){
+  const e = EVENTS.find(ev=>ev.date===date && ev.title===title);
+  if(!e) return;
+  const d = new Date(e.date+'T00:00:00');
+  document.getElementById('mdChip').textContent = TYPE_LABEL[e.type];
+  document.getElementById('mdChip').style.background = TYPE_COLOR[e.type];
+  document.getElementById('mdChip').style.color = e.type==='deadline' ? '#3A2A00' : '#fff';
+  document.getElementById('mdTitle').textContent = e.title;
+  document.getElementById('mdMeta').textContent = d.toLocaleDateString('en-KE',{weekday:'long', day:'numeric', month:'long', year:'numeric'}) + ' · ' + e.loc;
+  document.getElementById('mdDesc').textContent = e.desc;
+  document.getElementById('modalBack').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBack').classList.remove('open'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------------- Upcoming events (next 5) ---------------- */
+(function(){
+  const now = new Date(); now.setHours(0,0,0,0);
+  const upcoming = EVENTS
+    .map(e=>({...e, d:new Date(e.date+'T00:00:00')}))
+    .filter(e=>e.d>=now)
+    .sort((a,b)=>a.d-b.d)
+    .slice(0,5);
+  document.getElementById('upcomingList').innerHTML = upcoming.map(e=>`
+    <article class="ev-card">
+      <span class="date-pill">${e.d.toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}</span>
+      <h3>${e.title}</h3>
+      <span class="loc">📍 ${e.loc}</span>
+      <p>${e.desc}</p>
+      <button class="btn btn-blue" onclick="openModal('${e.date}','${e.title.replace(/'/g,"\\'")}')">View details</button>
+    </article>`).join('');
+})();
+
+/* ---------------- Forms ---------------- */
+function toggleForm(id, btn){
+  const panel = document.getElementById(id);
+  const open = panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+  document.querySelectorAll('.form-panel').forEach(p=>{ if(p.id!==id) p.classList.remove('open'); });
+  document.querySelectorAll('.form-card-btn').forEach(b=>{ if(b!==btn) b.setAttribute('aria-expanded','false'); });
+  if(open) panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function fakeSubmit(id){
+  const panel = document.getElementById(id);
+  panel.querySelector('.form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
