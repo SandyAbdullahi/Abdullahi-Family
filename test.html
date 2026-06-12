@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Family Information Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">The Family Portal</h1>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav id="mainNav" class="main-nav" role="navigation">
+        <ul>
+          <li class="nav-group" aria-expanded="false">
+            <button aria-haspopup="true">Info ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="documents.html">Documents</a></li>
+              <li><a href="directory.html">Directory</a></li>
+            </ul>
+          </li>
+          <li class="nav-group" aria-expanded="false">
+            <button aria-haspopup="true">Activities ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="events.html">Events</a></li>
+              <li><a href="meetings.html">Family Meetings</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </li>
+          <li><a href="support.html">Support Programs</a></li>
+          <li><a href="history.html">Family History</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <h2>Welcome to the Family Information Portal</h2>
+      <p class="lead">Connecting family members with news, events, history, and support.</p>
+      <p class="motto">"Family first — together we thrive."</p>
+      <div class="hero-ctas">
+        <a class="btn" href="events.html">View Upcoming Events</a>
+        <a class="btn btn-outline" href="announcements.html">Read Announcements</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="quick-info" class="quick-grid">
+      <h3 id="quick-info">Quick Information</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>Next Family Meeting</h4>
+          <p id="nextMeeting">Loading...</p>
+        </div>
+        <div class="card">
+          <h4>Upcoming Event</h4>
+          <p id="nextEvent">Loading...</p>
+        </div>
+        <div class="card">
+          <h4>Recent Announcement</h4>
+          <p id="recentAnnouncement">Loading...</p>
+        </div>
+        <div class="card">
+          <h4>Support Fund</h4>
+          <p id="supportUpdate">Loading...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="announcements">
+      <h3 id="announcements">Latest Announcements</h3>
+      <div id="announcementsList">Loading announcements...</div>
+    </section>
+
+    <section class="card" aria-labelledby="upcomingEvents">
+      <h3 id="upcomingEvents">Upcoming Events</h3>
+      <div id="eventsList">Loading events...</div>
+    </section>
+
+    <section class="card stats" aria-labelledby="stats">
+      <h3 id="stats">Family Statistics</h3>
+      <ul class="stats-grid">
+        <li><strong id="statMembers">-</strong><span>Family members</span></li>
+        <li><strong id="statHouseholds">-</strong><span>Households</span></li>
+        <li><strong id="statYears">-</strong><span>Years since founding</span></li>
+        <li><strong id="statEvents">-</strong><span>Annual events</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© The Family Portal — Sample site for informational purposes.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

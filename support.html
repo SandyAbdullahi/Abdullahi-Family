@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Programs — The Abdullahi Family</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --blue-deep: #1E3A5F;
+      --blue-tint: #F0F7FF;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --white: #FFFFFF;
+      --bg: #F8FAFB;
+      --ink: #111827;
+      --muted: #6B7280;
+      --line: #E5EAF2;
+      --gold: #D97706;
+      --green: #059669;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,.05), 0 4px 16px rgba(30,58,95,.07);
+      --shadow-md: 0 4px 20px rgba(30,58,95,.13);
+    }
+
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', sans-serif; }
+
+    /* TOPNAV */
+    .topnav {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topnav-back {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      transition: opacity .2s;
+    }
+
+    .topnav-back:hover { opacity: .75; }
+
+    .topnav-brand {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue-deep);
+      text-decoration: none;
+    }
+
+    /* BAND */
+    .band { height: 3px; background: var(--blue); }
+
+    /* PAGE HERO */
+    .page-hero {
+      position: relative;
+      background: var(--blue-deep);
+      padding: 80px 2rem 72px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: .18;
+    }
+
+    .page-hero > * { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .75rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.7);
+      margin-bottom: .75rem;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.8);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-alt {
+      background: var(--blue-tint);
+      padding: 4rem 2rem;
+    }
+
+    .section-alt .section-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: .75rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* PROGRAM CARDS */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    .prog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .prog-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .prog-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .prog-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .75rem;
+    }
+
+    .prog-card > p {
+      font-size: .9rem;
+      color: #374151;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .prog-elig-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: .6rem;
+    }
+
+    .prog-elig-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .prog-elig-list li {
+      font-size: .85rem;
+      color: #374151;
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .prog-elig-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .55rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .65rem 1.4rem;
+      border-radius: var(--radius);
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: opacity .2s, transform .15s;
+      align-self: flex-start;
+    }
+
+    .btn:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-ghost:hover { background: var(--blue-tint); }
+
+    /* HOW TO APPLY STEPS */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body { padding-top: .25rem; }
+
+    .step-body strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: .25rem;
+      font-family: 'Bricolage Grotesque', sans-serif;
+    }
+
+    .step-body p {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* IMPACT STATS */
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .impact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+    }
+
+    .impact-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .impact-label {
+      font-size: .875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      font-family: 'Public Sans', sans-serif;
+      font-size: .975rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: background .15s;
+    }
+
+    .faq-q:hover { background: var(--bg); }
+
+    .faq-q.open { background: var(--blue-tint); color: var(--blue); }
+
+    .faq-chevron {
+      font-size: .75rem;
+      transition: transform .25s;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .faq-q.open .faq-chevron { transform: rotate(180deg); color: var(--blue); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease, padding .3s ease;
+      padding: 0 1.5rem;
+    }
+
+    .faq-a.open {
+      max-height: 300px;
+      padding: 0 1.5rem 1.25rem;
+    }
+
+    .faq-a p {
+      font-size: .9rem;
+      color: #374151;
+      line-height: 1.7;
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: var(--blue-deep);
+      color: rgba(255,255,255,.8);
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .5rem;
+    }
+
+    .footer-brand p {
+      font-size: .875rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,.65);
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .footer-col a {
+      font-size: .875rem;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-col li { font-size: .875rem; color: rgba(255,255,255,.65); }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.12);
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    @media (max-width: 900px) {
+      .programs-grid { grid-template-columns: 1fr; }
+      .impact-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .impact-stats { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <a href="index.html" class="topnav-back">&#8592; Back to Home</a>
+    <a href="index.html" class="topnav-brand">The Abdullahi Family</a>
+  </nav>
+
+  <div class="band"></div>
+
+  <section class="page-hero">
+    <span class="hero-eyebrow">We rise by lifting each other</span>
+    <h1>Support Programs</h1>
+    <p class="hero-desc">Four active programs providing education, emergency, mentorship and elderly care support to family members.</p>
+  </section>
+
+  <!-- SECTION 1: PROGRAMS -->
+  <div class="section">
+    <span class="section-label">Our programs</span>
+    <h2 class="section-title">How We Support Each Other</h2>
+    <p class="section-sub">All programs are administered by the welfare committee and open to eligible registered family members year-round unless otherwise stated.</p>
+
+    <div class="programs-grid">
+
+      <div class="prog-card">
+        <span class="prog-icon">&#127891;</span>
+        <h3>Educational Scholarship Program</h3>
+        <p>Supports secondary and university students with school fees, book allowances and transport costs. Awards range from KES 15,000 to KES 80,000 per year depending on level and assessed need.</p>
+        <p class="prog-elig-label">Eligibility</p>
+        <ul class="prog-elig-list">
+          <li>Enrolled in an accredited secondary school or university</li>
+          <li>From a registered family household</li>
+          <li>Household must be current on welfare contributions</li>
+          <li>Academic transcript required with application</li>
+        </ul>
+        <a href="index.html#forms" class="btn btn-primary">Apply &rarr;</a>
+      </div>
+
+      <div class="prog-card">
+        <span class="prog-icon">&#129309;</span>
+        <h3>Emergency Assistance Fund</h3>
+        <p>Rapid financial support for households facing sudden hardship including medical emergencies, funeral costs, fire or flood damage. Disbursements are reviewed within 7 days of a complete application.</p>
+        <p class="prog-elig-label">Eligibility</p>
+        <ul class="prog-elig-list">
+          <li>Any registered household in verified hardship</li>
+          <li>Supporting documentation required (hospital bill, death certificate, etc.)</li>
+          <li>One application per household per quarter</li>
+          <li>Available year-round</li>
+        </ul>
+        <a href="index.html#forms" class="btn btn-primary">Apply &rarr;</a>
+      </div>
+
+      <div class="prog-card">
+        <span class="prog-icon">&#127807;</span>
+        <h3>Youth Mentorship Program</h3>
+        <p>Matches young family members aged 16–30 with established professionals within the family for 6-month structured mentorship cycles. Covers career guidance, CV workshops and networking opportunities.</p>
+        <p class="prog-elig-label">Eligibility</p>
+        <ul class="prog-elig-list">
+          <li>Family members aged 16–30</li>
+          <li>Both mentees and mentors welcome to register</li>
+          <li>Commitment to monthly check-ins required</li>
+          <li>Applications open twice yearly (January and July)</li>
+        </ul>
+        <a href="index.html#forms" class="btn btn-primary">Apply / Register &rarr;</a>
+      </div>
+
+      <div class="prog-card">
+        <span class="prog-icon">&#127968;</span>
+        <h3>Elderly Support Initiative</h3>
+        <p>Monthly welfare visits, household maintenance coordination and social support for family members aged 65 and above. Coordination is handled by the welfare committee with trained volunteers.</p>
+        <p class="prog-elig-label">Eligibility</p>
+        <ul class="prog-elig-list">
+          <li>Family members aged 65+ or dependants in their care</li>
+          <li>Registered household required</li>
+          <li>Programme is provided free of charge</li>
+          <li>Care plan reviewed every 6 months</li>
+        </ul>
+        <a href="index.html#forms" class="btn btn-primary">Register &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: HOW TO APPLY -->
+  <div class="section-alt">
+    <div class="section-inner">
+      <span class="section-label">Application process</span>
+      <h2 class="section-title">How to Apply</h2>
+      <p class="section-sub">Follow these five steps to submit your application to the welfare committee.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Check Your Household Status</strong>
+            <p>Confirm your household is registered with the family association and that contributions are up to date. Contact the treasurer if you are unsure of your standing.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Obtain an Application Form</strong>
+            <p>Download the relevant application form from the Downloads page or collect a printed copy from the Eastleigh family office during office hours.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Complete the Form with Supporting Documents</strong>
+            <p>Fill in all sections of the form accurately and attach any required supporting documents as specified for your chosen program.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Submit Your Application</strong>
+            <p>Submit your completed application to the family office in person, or via the online form on the Family Forms page. Ensure you receive a confirmation receipt.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Await the Welfare Committee's Decision</strong>
+            <p>The welfare committee reviews all applications within 7 business days and notifies applicants of the outcome by phone or email. Approved disbursements are processed within 3 days of notification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: IMPACT NUMBERS -->
+  <div class="section">
+    <span class="section-label">Impact</span>
+    <h2 class="section-title">What We Have Achieved Together</h2>
+    <p class="section-sub">Our programs continue to grow in reach and impact with the support of every contributing household.</p>
+    <div class="impact-stats">
+      <div class="impact-card">
+        <span class="impact-num">KES 2.4M</span>
+        <span class="impact-label">Disbursed in 2025</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">12</span>
+        <span class="impact-label">Scholarship recipients in 2025</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">38</span>
+        <span class="impact-label">Emergency cases assisted since 2020</span>
+      </div>
+      <div class="impact-card">
+        <span class="impact-num">24</span>
+        <span class="impact-label">Youth mentorship pairs matched</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: FAQ -->
+  <div class="section-alt">
+    <div class="section-inner">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Answers to common questions about the application process and program eligibility.</p>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Who decides if my application is approved?
+            <span class="faq-chevron">&#9660;</span>
+          </button>
+          <div class="faq-a">
+            <p>Applications are reviewed by the welfare committee, which comprises three members, in a confidential sitting. Decisions are made by majority and communicated to applicants within 7 business days of submission.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Can I apply for more than one program?
+            <span class="faq-chevron">&#9660;</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes, you may apply for multiple programs simultaneously if you meet each program's individual eligibility criteria. Each application is reviewed independently by the welfare committee.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Is my application kept private?
+            <span class="faq-chevron">&#9660;</span>
+          </button>
+          <div class="faq-a">
+            <p>Yes, all applications and household information are treated with strict confidentiality. Information is shared only within the welfare committee and is not disclosed to other family members or the general membership.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What happens if my household has outstanding contributions?
+            <span class="faq-chevron">&#9660;</span>
+          </button>
+          <div class="faq-a">
+            <p>Some programs, including the Educational Scholarship, require contributions to be current. You may still submit an application while settling arrears, but disbursement may be held until your contribution account is cleared. Contact the treasurer to arrange a payment plan.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How long does the scholarship last?
+            <span class="faq-chevron">&#9660;</span>
+          </button>
+          <div class="faq-a">
+            <p>Scholarships are awarded on an annual basis and must be renewed each year by reapplying before the June deadline. Renewal applications require an updated academic transcript demonstrating satisfactory progress.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="band"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>The Abdullahi Family</h3>
+        <p>A registered family association serving households across Kenya and the diaspora since 2003.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="announcements.html">Announcements</a></li>
+          <li><a href="information.html">Information</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Family Office</li>
+          <li>Nairobi, Kenya</li>
+          <li><a href="mailto:office@abdullahifamily.org">office@abdullahifamily.org</a></li>
+          <li>+254 700 000 000</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="support.html">Scholarship</a></li>
+          <li><a href="support.html">Emergency Fund</a></li>
+          <li><a href="support.html">Mentorship</a></li>
+          <li><a href="support.html">Elderly Care</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 The Abdullahi Family. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const isOpen = this.classList.contains('open');
+        document.querySelectorAll('.faq-q').forEach(b => {
+          b.classList.remove('open');
+          b.setAttribute('aria-expanded', 'false');
+          b.nextElementSibling.classList.remove('open');
+        });
+        if (!isOpen) {
+          this.classList.add('open');
+          this.setAttribute('aria-expanded', 'true');
+          this.nextElementSibling.classList.add('open');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

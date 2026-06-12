@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Family Directory — Family Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Family Directory</h1>
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav id="mainNav" class="main-nav" role="navigation">
+        <ul>
+          <li class="nav-group" aria-expanded="false">
+            <button aria-haspopup="true">Info ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="documents.html">Documents</a></li>
+              <li><a href="directory.html">Directory</a></li>
+            </ul>
+          </li>
+          <li class="nav-group" aria-expanded="false">
+            <button aria-haspopup="true">Activities ▾</button>
+            <ul class="dropdown-menu">
+              <li><a href="events.html">Events</a></li>
+              <li><a href="meetings.html">Family Meetings</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </li>
+          <li><a href="support.html">Support Programs</a></li>
+          <li><a href="history.html">Family History</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="card">
+      <input id="directorySearch" placeholder="Search family members" aria-label="Search family members">
+      <div id="directoryList">Loading directory...</div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">© Family Portal</div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
